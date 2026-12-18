@@ -10,6 +10,9 @@ I build software at the intersection of mathematics and computer science—turni
 
 | Project | Description | Tech |
 | :--- | :--- | :--- |
+| [rtl-lint](https://github.com/sihem-gherissi/rtl-lint) | Zero-dependency static linter and auto-fixer for Arabic and RTL issues in CSS, Tailwind, React, and React Native | TypeScript, Node.js |
+| [awesome-arabic-dev](https://github.com/sihem-gherissi/awesome-arabic-dev) | Curated, evaluated directory of open-source tools, libraries, fonts, and references for Arabic and RTL software | Markdown, Python |
+| [build-your-own-math-engine](https://github.com/sihem-gherissi/build-your-own-math-engine) | Step-by-step implementations of numerical analysis algorithms from scratch | Python, TypeScript |
 | **mathbridge** | Math library for functional analysis and Fourier tools, published on PyPI as `sihem-mathbridge` | Python |
 | **MiniOS** | Minimal operating system kernel featuring paging, processes, syscalls, filesystems, and networking | C, x86, QEMU |
 | **NumLab** | Numerical methods visualizer covering ODE solvers, Fourier lab, and the 1D heat equation | FastAPI, NumPy, React |
