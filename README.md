@@ -19,6 +19,13 @@ I build software at the intersection of mathematics and computer science—turni
 | **MiniLearn** | Core machine learning algorithms implemented from scratch | Python, NumPy |
 | **SIMEX** | Educational Proof-of-Work blockchain with block explorer and wallet | FastAPI, Next.js, TypeScript |
 | [free-for-researchers](https://github.com/sihem-gherissi/free-for-researchers) | Curated directory of free GPU tiers, cloud credits, scientific software, and academic tools | Markdown, Python |
+| [rtl-lint](https://github.com/sihem-gherissi/rtl-lint) | Zero-dependency static linter and auto-fixer for Arabic and RTL issues, published on npm as `@ghsihem228/rtl-lint` | TypeScript, Node.js |
+| [awesome-arabic-dev](https://github.com/sihem-gherissi/awesome-arabic-dev) | Curated, evaluated directory of open-source tools, fonts, and references for Arabic and RTL software | Markdown, Python |
+| [build-your-own-math-engine](https://github.com/sihem-gherissi/build-your-own-math-engine) | Numerical analysis from scratch: root finding, integration, ODE solvers, and FFT | Python, TypeScript |
+| [free-for-researchers](https://github.com/sihem-gherissi/free-for-researchers) | Curated directory of free GPU tiers, cloud credits, scientific software, and academic tools | Markdown, Python |
+| [bench-lite](https://github.com/sihem-gherissi/bench-lite) | Zero-dependency CLI tool for benchmarking commands and exporting Markdown/JSON tables | Python |
+| [math-api-sandbox](https://github.com/sihem-gherissi/math-api-sandbox) | Self-hostable FastAPI + Docker service for numerical integration, root finding, ODEs, and FFT | Python, FastAPI, Docker |
+| [local-paper-brain](https://github.com/sihem-gherissi/local-paper-brain) | Offline local knowledge base and LaTeX equation indexer built on SQLite FTS5 | Python, SQLite |
 ```bash
 pip install sihem-mathbridge
 ```
