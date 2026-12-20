@@ -18,7 +18,7 @@ I build software at the intersection of mathematics and computer science—turni
 | **NumLab** | Numerical methods visualizer covering ODE solvers, Fourier lab, and the 1D heat equation | FastAPI, NumPy, React |
 | **MiniLearn** | Core machine learning algorithms implemented from scratch | Python, NumPy |
 | **SIMEX** | Educational Proof-of-Work blockchain with block explorer and wallet | FastAPI, Next.js, TypeScript |
-
+| [free-for-researchers](https://github.com/sihem-gherissi/free-for-researchers) | Curated directory of free GPU tiers, cloud credits, scientific software, and academic tools | Markdown, Python |
 ```bash
 pip install sihem-mathbridge
 ```
