@@ -27,6 +27,7 @@ I build software at the intersection of mathematics and computer science—turni
 | [awesome-arabic-dev](https://github.com/sihem-gherissi/awesome-arabic-dev) | Curated, evaluated directory of open-source tools, fonts, and references for Arabic and RTL software | Markdown, Python |
 | [free-for-researchers](https://github.com/sihem-gherissi/free-for-researchers) | Curated directory of free GPU tiers, cloud credits, scientific software, and academic tools | Markdown, Python |
 | [tex-check](https://github.com/sihem-gherissi/tex-check) | Advanced zero-dependency static analyzer for multi-file LaTeX projects with BibTeX and SARIF 2.1.0 output | Python, LaTeX |
+| [forensik-lab](https://github.com/sihem-gherissi/forensik-lab) | Modular digital media forensics CLI and FastAPI web tool for images, WAV audio, and PDF documents | Python, FastAPI, Docker |
 ```bash
 pip install sihem-mathbridge
 ```
