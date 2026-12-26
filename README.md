@@ -28,6 +28,8 @@ I build software at the intersection of mathematics and computer science—turni
 | [free-for-researchers](https://github.com/sihem-gherissi/free-for-researchers) | Curated directory of free GPU tiers, cloud credits, scientific software, and academic tools | Markdown, Python |
 | [tex-check](https://github.com/sihem-gherissi/tex-check) | Advanced zero-dependency static analyzer for multi-file LaTeX projects with BibTeX and SARIF 2.1.0 output | Python, LaTeX |
 | [forensik-lab](https://github.com/sihem-gherissi/forensik-lab) | Modular digital media forensics CLI and FastAPI web tool for images, WAV audio, and PDF documents | Python, FastAPI, Docker |
+| [simex-kv](https://github.com/sihem-gherissi/simex-kv) | Multi-threaded C++17 key-value store with Skip List, FNV-1a WAL, TTL expiration, compaction, and TCP server | C++17 |
+| [mini-autograd](https://github.com/sihem-gherissi/mini-autograd) | Zero-dependency reverse-mode autograd engine, MLP toolkit, gradient checker, and interactive computational graph visualizer | Python |
 ```bash
 pip install sihem-mathbridge
 ```
