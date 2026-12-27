@@ -3,6 +3,7 @@ import os
 import re
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -12,6 +13,17 @@ API_BASE = "https://api.github.com"
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "sihem-gherissi")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 README_PATH = Path("README.md")
+
+FLAGSHIPS = [
+    "minios",
+    "simex-kv",
+    "mini-autograd",
+    "arabic-nlp-benchmark",
+    "multilingual-rag",
+    "ai-code-evaluator",
+    "rtl-lint",
+    "repo-pulse",
+]
 
 FEATURED_ORDER = [
     "minios",
@@ -63,20 +75,47 @@ def fetch_public_repos():
     return repos
 
 
-def fetch_latest_ci(repo_name: str) -> str:
+def format_duration(started_at: str, updated_at: str) -> str:
+    if not started_at or not updated_at:
+        return "-"
+    try:
+        s = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+        e = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+        seconds = max(0, int((e - s).total_seconds()))
+        if seconds < 60:
+            return f"{seconds}s"
+        mins, rem = divmod(seconds, 60)
+        return f"{mins}m {rem}s"
+    except ValueError:
+        return "-"
+
+
+def fetch_latest_ci(repo_name: str) -> dict:
     data = api_get(f"/repos/{OWNER}/{repo_name}/actions/runs?per_page=1")
     if not data or not data.get("workflow_runs"):
-        return "none"
+        return {"state": "none", "duration": "-", "workflow": "-"}
     run = data["workflow_runs"][0]
     status = run.get("status", "")
     conclusion = run.get("conclusion", "")
     if status != "completed":
-        return "running"
-    if conclusion == "success":
-        return "passing"
-    if conclusion in ("failure", "timed_out"):
-        return "failing"
-    return conclusion or "unknown"
+        state = "running"
+    elif conclusion == "success":
+        state = "passing"
+    elif conclusion in ("failure", "timed_out"):
+        state = "failing"
+    else:
+        state = conclusion or "unknown"
+    duration = format_duration(run.get("run_started_at", ""), run.get("updated_at", ""))
+    workflow = (run.get("name") or "-").strip()
+    return {"state": state, "duration": duration, "workflow": workflow}
+
+
+def fetch_latest_commit(repo_name: str, default_branch: str) -> str:
+    data = api_get(f"/repos/{OWNER}/{repo_name}/commits?sha={default_branch}&per_page=1")
+    if not data:
+        return "-"
+    sha = (data[0].get("sha") or "")[:7]
+    return sha or "-"
 
 
 def fetch_latest_release(repo_name: str) -> str:
@@ -116,25 +155,32 @@ def build_section() -> str:
     repos = [r for r in fetch_public_repos() if r["name"] != OWNER]
     repos.sort(key=sort_key)
 
-    rows = []
+    all_rows = []
+    flagship_rows = []
+    attention_items = []
+    lang_counter = Counter()
+
     passing_ci = 0
     with_ci = 0
     with_license = 0
     total_stars = 0
     total_score = 0
-    languages = set()
+    repo_map = {}
 
     for repo in repos:
         name = repo["name"]
         url = repo["html_url"]
         lang = repo.get("language") or "-"
         if lang != "-":
-            languages.add(lang)
-        ci = fetch_latest_ci(name)
+            lang_counter[lang] += 1
+        ci_info = fetch_latest_ci(name)
+        ci = ci_info["state"]
         if ci != "none":
             with_ci += 1
         if ci == "passing":
             passing_ci += 1
+        if ci not in ("none", "passing", "running"):
+            attention_items.append(f"- [`{name}`]({url}): latest CI state is `{ci}`")
         release = fetch_latest_release(name)
         if repo.get("license"):
             with_license += 1
@@ -143,13 +189,33 @@ def build_section() -> str:
         score = repo_hygiene_score(repo, ci, now)
         total_score += score
         pushed_date = (repo.get("pushed_at") or "")[:10] or "-"
-        rows.append(
+        all_rows.append(
             f"| [`{name}`]({url}) | `{lang}` | `{ci}` | `{release}` | `{score}/5` | `{pushed_date}` |"
+        )
+        repo_map[name] = {
+            "url": url,
+            "ci": ci_info,
+            "release": release,
+            "open": int(repo.get("open_issues_count") or 0),
+            "branch": repo.get("default_branch") or "main",
+        }
+
+    for name in FLAGSHIPS:
+        if name not in repo_map:
+            continue
+        info = repo_map[name]
+        sha = fetch_latest_commit(name, info["branch"])
+        ci_state = info["ci"]["state"]
+        ci_dur = info["ci"]["duration"]
+        ci_label = f"`{ci_state}` ({ci_dur})" if ci_dur != "-" else f"`{ci_state}`"
+        flagship_rows.append(
+            f"| [`{name}`]({info['url']}) | `{info['release']}` | `{sha}` | {ci_label} | `{info['open']}` |"
         )
 
     count = len(repos)
     avg_score = f"{total_score / count:.1f}/5" if count else "0.0/5"
     timestamp = now.strftime("%Y-%m-%d %H:%M UTC")
+    lang_summary = ", ".join(f"`{k}` ({v})" for k, v in lang_counter.most_common())
 
     lines = [
         START_MARKER,
@@ -164,14 +230,35 @@ def build_section() -> str:
         f"| Repositories with passing CI | `{passing_ci}/{with_ci}` |",
         f"| Repositories with license | `{with_license}/{count}` |",
         f"| Average hygiene score | `{avg_score}` |",
-        f"| Distinct primary languages | `{len(languages)}` |",
+        f"| Distinct primary languages | `{len(lang_counter)}` |",
         f"| Total stars | `{total_stars}` |",
+        "",
+        f"Primary languages: {lang_summary}",
+        "",
+        "### Flagship Telemetry",
+        "",
+        "| Repository | Release | Head | Latest CI | Open Issues/PRs |",
+        "| --- | --- | --- | --- | --- |",
+        *flagship_rows,
+        "",
+    ]
+
+    if attention_items:
+        lines.extend([
+            "### Attention Needed",
+            "",
+            *attention_items,
+            "",
+        ])
+
+    lines.extend([
+        "### All Public Repositories",
         "",
         "| Repository | Language | CI | Release | Hygiene | Last Push |",
         "| --- | --- | --- | --- | --- | --- |",
-        *rows,
+        *all_rows,
         END_MARKER,
-    ]
+    ])
     return "\n".join(lines)
 
 
