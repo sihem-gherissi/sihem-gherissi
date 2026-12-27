@@ -50,3 +50,47 @@ Functional analysis · Partial differential equations (PDEs) · Fourier analysis
 ## Languages
 
 Arabic · French · English
+
+<!-- SELF-AUDIT:START -->
+## Live Repository Audit
+
+Automatically generated daily via GitHub Actions (`scripts/audit_profile.py`).
+Last verified: `2026-12-27 15:17 UTC`.
+
+| Metric | Value |
+| --- | --- |
+| Public repositories audited | `25` |
+| Repositories with passing CI | `22/24` |
+| Repositories with license | `25/25` |
+| Average hygiene score | `4.9/5` |
+| Distinct primary languages | `6` |
+| Total stars | `74` |
+
+| Repository | Language | CI | Release | Hygiene | Last Push |
+| --- | --- | --- | --- | --- | --- |
+| [`minios`](https://github.com/sihem-gherissi/minios) | `C` | `passing` | `v0.2.0` | `5/5` | `2026-12-27` |
+| [`simex-kv`](https://github.com/sihem-gherissi/simex-kv) | `C++` | `passing` | `v0.2.0` | `5/5` | `2026-12-21` |
+| [`mini-autograd`](https://github.com/sihem-gherissi/mini-autograd) | `Python` | `passing` | `v0.4.0` | `5/5` | `2026-12-21` |
+| [`build-your-own-math-engine`](https://github.com/sihem-gherissi/build-your-own-math-engine) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`numlab`](https://github.com/sihem-gherissi/numlab) | `Python` | `none` | `-` | `4/5` | `2026-12-27` |
+| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `TypeScript` | `failing` | `v0.2.0` | `4/5` | `2026-12-27` |
+| [`arabic-nlp-benchmark`](https://github.com/sihem-gherissi/arabic-nlp-benchmark) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`multilingual-rag`](https://github.com/sihem-gherissi/multilingual-rag) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`ai-code-evaluator`](https://github.com/sihem-gherissi/ai-code-evaluator) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`repo-pulse`](https://github.com/sihem-gherissi/repo-pulse) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`awesome-arabic-dev`](https://github.com/sihem-gherissi/awesome-arabic-dev) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`-Ai-prompt-quality-scoring`](https://github.com/sihem-gherissi/-Ai-prompt-quality-scoring) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`ai-resume-analyzer`](https://github.com/sihem-gherissi/ai-resume-analyzer) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`bench-lite`](https://github.com/sihem-gherissi/bench-lite) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
+| [`careerpilot-ai`](https://github.com/sihem-gherissi/careerpilot-ai) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`forensik-lab`](https://github.com/sihem-gherissi/forensik-lab) | `Python` | `passing` | `v1.0.0` | `5/5` | `2026-12-20` |
+| [`FourierForensics`](https://github.com/sihem-gherissi/FourierForensics) | `Jupyter Notebook` | `passing` | `-` | `5/5` | `2026-11-08` |
+| [`free-for-researchers`](https://github.com/sihem-gherissi/free-for-researchers) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
+| [`local-paper-brain`](https://github.com/sihem-gherissi/local-paper-brain) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
+| [`math-api-sandbox`](https://github.com/sihem-gherissi/math-api-sandbox) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
+| [`mathbridge`](https://github.com/sihem-gherissi/mathbridge) | `Python` | `passing` | `v0.1.0` | `5/5` | `2026-11-08` |
+| [`minilearn`](https://github.com/sihem-gherissi/minilearn) | `Python` | `failing` | `-` | `4/5` | `2026-12-10` |
+| [`personal-finance-tracker-react`](https://github.com/sihem-gherissi/personal-finance-tracker-react) | `JavaScript` | `passing` | `-` | `5/5` | `2026-12-27` |
+| [`react-sales-dashboard`](https://github.com/sihem-gherissi/react-sales-dashboard) | `JavaScript` | `passing` | `-` | `5/5` | `2026-12-20` |
+| [`tex-check`](https://github.com/sihem-gherissi/tex-check) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
+<!-- SELF-AUDIT:END -->
