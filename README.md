@@ -55,7 +55,7 @@ Arabic · French · English
 ## Live Repository Audit
 
 Automatically generated daily via GitHub Actions (`scripts/audit_profile.py`).
-Last verified: `2026-12-27 15:17 UTC`.
+Last verified: `2026-12-27 15:22 UTC`.
 
 | Metric | Value |
 | --- | --- |
@@ -65,6 +65,28 @@ Last verified: `2026-12-27 15:17 UTC`.
 | Average hygiene score | `4.9/5` |
 | Distinct primary languages | `6` |
 | Total stars | `74` |
+
+Primary languages: `Python` (19), `JavaScript` (2), `C` (1), `C++` (1), `TypeScript` (1), `Jupyter Notebook` (1)
+
+### Flagship Telemetry
+
+| Repository | Release | Head | Latest CI | Open Issues/PRs |
+| --- | --- | --- | --- | --- |
+| [`minios`](https://github.com/sihem-gherissi/minios) | `v0.2.0` | `63d7599` | `passing` (3m 11s) | `0` |
+| [`simex-kv`](https://github.com/sihem-gherissi/simex-kv) | `v0.2.0` | `735ac67` | `passing` (18s) | `0` |
+| [`mini-autograd`](https://github.com/sihem-gherissi/mini-autograd) | `v0.4.0` | `ea55c75` | `passing` (15s) | `0` |
+| [`arabic-nlp-benchmark`](https://github.com/sihem-gherissi/arabic-nlp-benchmark) | `-` | `3f17acf` | `passing` (12s) | `0` |
+| [`multilingual-rag`](https://github.com/sihem-gherissi/multilingual-rag) | `-` | `294707f` | `passing` (11s) | `0` |
+| [`ai-code-evaluator`](https://github.com/sihem-gherissi/ai-code-evaluator) | `-` | `944cf30` | `passing` (12s) | `0` |
+| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `v0.2.0` | `396ae43` | `failing` (18s) | `0` |
+| [`repo-pulse`](https://github.com/sihem-gherissi/repo-pulse) | `-` | `b6f23a9` | `passing` (15s) | `0` |
+
+### Attention Needed
+
+- [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint): latest CI state is `failing`
+- [`minilearn`](https://github.com/sihem-gherissi/minilearn): latest CI state is `failing`
+
+### All Public Repositories
 
 | Repository | Language | CI | Release | Hygiene | Last Push |
 | --- | --- | --- | --- | --- | --- |
