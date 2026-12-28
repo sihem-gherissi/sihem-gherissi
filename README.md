@@ -55,12 +55,12 @@ Arabic · French · English
 ## Live Repository Audit
 
 Automatically generated daily via GitHub Actions (`scripts/audit_profile.py`).
-Last verified: `2026-12-27 15:22 UTC`.
+Last verified: `2026-12-28 15:37 UTC`.
 
 | Metric | Value |
 | --- | --- |
 | Public repositories audited | `25` |
-| Repositories with passing CI | `22/24` |
+| Repositories with passing CI | `23/24` |
 | Repositories with license | `25/25` |
 | Average hygiene score | `4.9/5` |
 | Distinct primary languages | `6` |
@@ -78,12 +78,11 @@ Primary languages: `Python` (19), `JavaScript` (2), `C` (1), `C++` (1), `TypeScr
 | [`arabic-nlp-benchmark`](https://github.com/sihem-gherissi/arabic-nlp-benchmark) | `-` | `3f17acf` | `passing` (12s) | `0` |
 | [`multilingual-rag`](https://github.com/sihem-gherissi/multilingual-rag) | `-` | `294707f` | `passing` (11s) | `0` |
 | [`ai-code-evaluator`](https://github.com/sihem-gherissi/ai-code-evaluator) | `-` | `944cf30` | `passing` (12s) | `0` |
-| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `v0.2.0` | `396ae43` | `failing` (18s) | `0` |
+| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `v0.2.0` | `9efc2bc` | `passing` (19s) | `0` |
 | [`repo-pulse`](https://github.com/sihem-gherissi/repo-pulse) | `-` | `b6f23a9` | `passing` (15s) | `0` |
 
 ### Attention Needed
 
-- [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint): latest CI state is `failing`
 - [`minilearn`](https://github.com/sihem-gherissi/minilearn): latest CI state is `failing`
 
 ### All Public Repositories
@@ -95,7 +94,7 @@ Primary languages: `Python` (19), `JavaScript` (2), `C` (1), `C++` (1), `TypeScr
 | [`mini-autograd`](https://github.com/sihem-gherissi/mini-autograd) | `Python` | `passing` | `v0.4.0` | `5/5` | `2026-12-21` |
 | [`build-your-own-math-engine`](https://github.com/sihem-gherissi/build-your-own-math-engine) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
 | [`numlab`](https://github.com/sihem-gherissi/numlab) | `Python` | `none` | `-` | `4/5` | `2026-12-27` |
-| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `TypeScript` | `failing` | `v0.2.0` | `4/5` | `2026-12-27` |
+| [`rtl-lint`](https://github.com/sihem-gherissi/rtl-lint) | `TypeScript` | `passing` | `v0.2.0` | `5/5` | `2026-12-27` |
 | [`arabic-nlp-benchmark`](https://github.com/sihem-gherissi/arabic-nlp-benchmark) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
 | [`multilingual-rag`](https://github.com/sihem-gherissi/multilingual-rag) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
 | [`ai-code-evaluator`](https://github.com/sihem-gherissi/ai-code-evaluator) | `Python` | `passing` | `-` | `5/5` | `2026-12-27` |
@@ -111,7 +110,7 @@ Primary languages: `Python` (19), `JavaScript` (2), `C` (1), `C++` (1), `TypeScr
 | [`local-paper-brain`](https://github.com/sihem-gherissi/local-paper-brain) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
 | [`math-api-sandbox`](https://github.com/sihem-gherissi/math-api-sandbox) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
 | [`mathbridge`](https://github.com/sihem-gherissi/mathbridge) | `Python` | `passing` | `v0.1.0` | `5/5` | `2026-11-08` |
-| [`minilearn`](https://github.com/sihem-gherissi/minilearn) | `Python` | `failing` | `-` | `4/5` | `2026-12-10` |
+| [`minilearn`](https://github.com/sihem-gherissi/minilearn) | `Python` | `failing` | `-` | `4/5` | `2026-12-28` |
 | [`personal-finance-tracker-react`](https://github.com/sihem-gherissi/personal-finance-tracker-react) | `JavaScript` | `passing` | `-` | `5/5` | `2026-12-27` |
 | [`react-sales-dashboard`](https://github.com/sihem-gherissi/react-sales-dashboard) | `JavaScript` | `passing` | `-` | `5/5` | `2026-12-20` |
 | [`tex-check`](https://github.com/sihem-gherissi/tex-check) | `Python` | `passing` | `-` | `5/5` | `2026-12-20` |
